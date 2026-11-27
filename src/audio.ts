@@ -17,6 +17,10 @@ export function preload(): void {
   el = new Audio(SRC);
   el.preload = 'auto';
   el.addEventListener('ended', end);
+  // Background tabs pause requestAnimationFrame but keep playing audio; timeupdate (~4 a second) still stops a receipt there.
+  el.addEventListener('timeupdate', () => {
+    if (el && stopAt !== null && el.currentTime >= stopAt) end();
+  });
 }
 
 function end() {
