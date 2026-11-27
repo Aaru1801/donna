@@ -1,0 +1,64 @@
+/* Site-only additions on top of the app's styles.css. Same tokens (--ink, --muted, --line, --accent …). */
+
+/* ---------- hero: prizes in place of the app's accelerator logos ---------- */
+.awards { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 10px; max-width: 640px; }
+.award {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 13px 7px 10px; border-radius: 999px;
+  background: rgba(10, 10, 10, .45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, .16);
+  font-size: 13px; font-weight: 500; color: #fff;
+}
+.award svg { width: 15px; height: 15px; color: #f0743e; flex: none; }
+.awards-event { flex-basis: 100%; font-size: 12.5px; font-weight: 500; color: rgba(255, 255, 255, .7); }
+
+/* ---------- landing sections ---------- */
+.l-title-wide { max-width: 24ch; }
+.l-note { margin: calc(-1 * clamp(16px, 3vw, 32px)) 0 0; max-width: 620px; font-size: 15px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+
+.try-grid { width: 100%; max-width: 860px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.try-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left;
+  padding: 24px; border-radius: var(--r); background: var(--surface-2); border: 1px solid var(--line-soft);
+  text-decoration: none; transition: border-color .15s, transform .15s;
+}
+.try-card:hover { border-color: var(--line); transform: translateY(-2px); }
+.try-kicker { font-size: 12.5px; font-weight: 500; color: var(--accent); }
+.try-card strong { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+.try-card p { margin: 0 0 6px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.try-go { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
+.try-go svg { width: 16px; height: 16px; }
+
+.video-frame { width: 100%; max-width: 960px; border-radius: var(--r); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0, 0, 0, .35); }
+.video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+.prize-grid { width: 100%; max-width: 860px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.prize { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left; padding: 24px; border-radius: var(--r); background: var(--surface-2); }
+.prize svg { width: 26px; height: 26px; color: var(--accent); }
+.prize strong { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+.prize p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+.built-with { width: 100%; max-width: 860px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); border-radius: var(--r); overflow: hidden; margin-top: calc(-1 * clamp(16px, 3vw, 32px)); }
+.bw { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 16px 18px; background: var(--bg); }
+.bw strong { font-size: 14.5px; font-weight: 600; }
+.bw span { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.team { margin: calc(-1 * clamp(8px, 2vw, 24px)) 0 0; font-size: 15px; color: var(--ink-2); }
+
+@media (max-width: 720px) {
+  .try-grid, .prize-grid { grid-template-columns: minmax(0, 1fr); }
+  .built-with { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- demo pages ---------- */
+.demo-note { margin: -12px 0 24px; padding: 10px 14px; border-radius: 14px; background: var(--accent-soft); color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+.field input[readonly] { cursor: default; }
+.call-caption { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); animation: rise .25s ease-out; }
+.call-caption b { color: var(--ink-2); font-weight: 600; margin-right: 4px; }
+
+/* Founder pages: the share-link entry is a button, and only Sam opens a page in this demo. */
+button.rail-item { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.rail-item.is-static { cursor: default; }
+.rk[aria-disabled='true'] { cursor: default; }
+.rk.rk-demo { box-shadow: inset 2px 0 0 var(--accent); }
+.demo-reset { margin-top: 10px; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.demo-reset:hover { color: var(--ink); }
