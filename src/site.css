@@ -11,6 +11,9 @@
 }
 .award svg { width: 15px; height: 15px; color: #f0743e; flex: none; }
 .awards-event { flex-basis: 100%; font-size: 12.5px; font-weight: 500; color: rgba(255, 255, 255, .7); }
+.awards-event { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 5px; }
+.inline-logo { width: 16px; height: 16px; flex: none; border-radius: 4px; background: #fff; object-fit: contain; vertical-align: -3px; }
+.awards-event .inline-logo { margin-left: 2px; }
 
 /* ---------- landing sections ---------- */
 .l-title-wide { max-width: 24ch; }

@@ -28,6 +28,11 @@ const BUILT_WITH: Array<[string, string, string]> = [
   ['Fiber AI', 'fiber.png', 'Applicant research, using only what the candidate typed'],
 ];
 
+/** A small company logo that sits inline in a line of text. */
+const Logo = ({ file }: { file: string }) => (
+  <img className="inline-logo" src={`${BASE}logos/${file}`} alt="" width={16} height={16} />
+);
+
 const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M7 17L17 7M9 7h8v8" />
@@ -90,12 +95,14 @@ export function Landing() {
           <div className="hero-inner">
             <div className="awards" aria-label="Hackathon prizes">
               <span className="award">
-                <Trophy /> Best Use of ElevenLabs
+                <Trophy /> Best Use of <Logo file="elevenlabs.svg" /> ElevenLabs
               </span>
               <span className="award">
-                <Trophy /> Best Project Built with Wasp
+                <Trophy /> Best Project Built with <Logo file="wasp.svg" /> Wasp
               </span>
-              <span className="awards-event">YC Startups × ElevenLabs Hackathon · Waterloo 2026</span>
+              <span className="awards-event">
+                <Logo file="yc.png" /> YC Startups × <Logo file="elevenlabs.svg" /> ElevenLabs Hackathon · Waterloo 2026
+              </span>
             </div>
             <h1 className="hero-title">
               A recruiter you can <span>check in 12 seconds.</span>
