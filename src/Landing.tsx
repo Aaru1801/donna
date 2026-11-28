@@ -18,13 +18,14 @@ const FACTS = [
   { value: '0', unit: '', label: 'Invites sent without your approval' },
 ];
 
-const BUILT_WITH: Array<[string, string]> = [
-  ['ElevenLabs', 'Donna’s voice, the call transcript and the audio behind every ▶'],
-  ['Wasp', 'The whole app: candidate flow, founder view, server and database'],
-  ['Alter', 'Holds the calendar grant, so no invite goes out without the founder'],
-  ['TraceRoot', 'A span for each pipeline step, from research to approval'],
-  ['Codevisor', 'Ran parallel coding agents for part of the build'],
-  ['Fiber AI', 'Applicant research, using only what the candidate typed'],
+// Each logo is the company's own site icon (public/logos/), shown small next to its name.
+const BUILT_WITH: Array<[string, string, string]> = [
+  ['ElevenLabs', 'elevenlabs.svg', 'Donna’s voice, the call transcript and the audio behind every ▶'],
+  ['Wasp', 'wasp.svg', 'The whole app: candidate flow, founder view, server and database'],
+  ['Alter', 'alter.svg', 'Holds the calendar grant, so no invite goes out without the founder'],
+  ['TraceRoot', 'traceroot.png', 'A span for each pipeline step, from research to approval'],
+  ['Codevisor', 'codevisor.png', 'Ran parallel coding agents for part of the build'],
+  ['Fiber AI', 'fiber.png', 'Applicant research, using only what the candidate typed'],
 ];
 
 const Arrow = () => (
@@ -230,9 +231,12 @@ export function Landing() {
             </div>
           </div>
           <div className="built-with" aria-label="Built with">
-            {BUILT_WITH.map(([name, what]) => (
+            {BUILT_WITH.map(([name, logo, what]) => (
               <div key={name} className="bw">
-                <strong>{name}</strong>
+                <strong>
+                  <img className="bw-logo" src={`${BASE}logos/${logo}`} alt="" width={20} height={20} loading="lazy" />
+                  {name}
+                </strong>
                 <span>{what}</span>
               </div>
             ))}

@@ -40,7 +40,9 @@
 
 .built-with { width: 100%; max-width: 860px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); border-radius: var(--r); overflow: hidden; margin-top: calc(-1 * clamp(16px, 3vw, 32px)); }
 .bw { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 16px 18px; background: var(--bg); }
-.bw strong { font-size: 14.5px; font-weight: 600; }
+.bw strong { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; }
+/* Small logo tile: white behind every mark so dark and transparent icons read in both themes. */
+.bw-logo { width: 20px; height: 20px; flex: none; border-radius: 5px; background: #fff; box-shadow: 0 0 0 1px var(--line); object-fit: contain; }
 .bw span { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 .team { margin: calc(-1 * clamp(8px, 2vw, 24px)) 0 0; font-size: 15px; color: var(--ink-2); }
 
